@@ -292,7 +292,7 @@ export function blankFileFindingSuppressions(file: InstructionFile): string {
   return scanFencedLines(content).map(({ inFence, text, lineNumber }) => {
     const annotation = exactByLine.get(lineNumber);
     const match = inFence || !annotation ? null : pattern.exec(text);
-    if (!match || match[2] !== annotation?.findingId || match[3]?.trim() !== annotation.reason) return text;
+    if (!match || match[2] !== annotation?.findingId || match[3]?.trim() !== annotation?.reason) return text;
     const bom = match[1]!;
     const cr = match[4]!;
     return bom + ' '.repeat(text.length - bom.length - cr.length) + cr;

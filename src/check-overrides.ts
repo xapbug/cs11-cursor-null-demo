@@ -189,6 +189,7 @@ export function parseCheckOverrides(raw: unknown, label = 'checks', asOf?: strin
     if (RETIRED_CHECK_IDS.has(key)) continue;
     if (!RULE_IDS.has(key)) throw new Error(unknownIdMessage(label, key));
     const rule = RULE_REGISTRY.find((entry) => entry.id === key)!;
+    if (!rule) continue;
     const security = isSecurityCheck(rule);
     const where = `${label}["${key}"]`;
     const shape = `${security ? '' : '"off", '}{ "severity": "${SEVERITIES.join('|')}" } or ${DEFER_SHAPE}`;
@@ -213,7 +214,7 @@ export function parseCheckOverrides(raw: unknown, label = 'checks', asOf?: strin
     }
     if (typeof severity !== 'string' || !(SEVERITIES as readonly string[]).includes(severity))
       throw new Error(`${where}.severity must be one of: ${SEVERITIES.join(', ')}`);
-    const fixed = rule.defaultSeverity;
+    const fixed = rule?.defaultSeverity;
     if (security && fixed !== 'varies' && SEVERITIES.indexOf(severity as IssueSeverity) < SEVERITIES.indexOf(fixed))
       throw new Error(
         `${where}.severity "${severity}" is lower than the default "${fixed}": "${key}" is a security check, ` +

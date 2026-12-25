@@ -1,0 +1,38 @@
+{
+  "/tmp/cs11-cursor-null-demo/src/action-pinning.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/action-pinning.ts.1798186246908.bak",
+    "createdAt": "2026-12-25T08:10:46.909Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/check-overrides.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/check-overrides.ts.1798186248714.bak",
+    "createdAt": "2026-12-25T08:10:48.715Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/config-mismatch.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/config-mismatch.ts.1798186250272.bak",
+    "createdAt": "2026-12-25T08:10:50.273Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/directive-inventory.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/directive-inventory.ts.1798186251819.bak",
+    "createdAt": "2026-12-25T08:10:51.820Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/pr-broken-references.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/pr-broken-references.ts.1798186253362.bak",
+    "createdAt": "2026-12-25T08:10:53.363Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/repo-map.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/repo-map.ts.1798186255029.bak",
+    "createdAt": "2026-12-25T08:10:55.030Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/sentences.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/sentences.ts.1798186256735.bak",
+    "createdAt": "2026-12-25T08:10:56.736Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/suppression.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/suppression.ts.1798186258407.bak",
+    "createdAt": "2026-12-25T08:10:58.407Z"
+  },
+  "/tmp/cs11-cursor-null-demo/src/vague-guidance.ts": {
+    "snapPath": "/tmp/cs11-cursor-null-demo/.xapbug/snapshots/vague-guidance.ts.1798186260108.bak",
+    "createdAt": "2026-12-25T08:11:00.109Z"
+  }
+}

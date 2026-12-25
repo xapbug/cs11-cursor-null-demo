@@ -305,7 +305,7 @@ export function buildDirectiveInventory(input: InventoryInput): DirectiveInvento
         const from = reach.get(rel)!;
         for (const pointer of pointers(rel)) {
           if (reach.has(pointer.target)) continue;
-          if (from.endLine !== undefined && pointer.line > from.endLine) continue;
+          if (from?.endLine !== undefined && pointer.line > from?.endLine) continue;
           reach.set(pointer.target, { agent, reach: 'on_demand', how: `named in ${rel}:${pointer.line}`, via: { file: rel, line: pointer.line }, hops: hop });
           next.push(pointer.target);
         }

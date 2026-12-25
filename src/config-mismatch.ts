@@ -153,7 +153,7 @@ function configIndex(tree: RepoTree): ConfigIndex {
     const dir = posixDir(f);
     let set = byDir.get(dir);
     if (!set) byDir.set(dir, (set = new Set()));
-    set.add(path.posix.basename(f));
+    set?.add(path.posix.basename(f));
   }
   const index = { all, files, byDir, complete: found.complete && !repoMapOf(tree).unlisted };
   indexCache.set(tree, index);
@@ -175,9 +175,9 @@ const memoCache = new WeakMap<RepoTree, Map<string, unknown>>();
 function memo<T>(tree: RepoTree, key: string, make: () => T): T {
   let cache = memoCache.get(tree);
   if (!cache) memoCache.set(tree, (cache = new Map()));
-  if (cache.has(key)) return cache.get(key) as T;
+  if (cache?.has(key)) return cache?.get(key) as T;
   const value = make();
-  cache.set(key, value);
+  cache?.set(key, value);
   return value;
 }
 

@@ -311,7 +311,7 @@ function judge(o: Occurrence, gone: Map<string, Gone>, removed: GoneIndex, head:
     const target = hits[0]!;
     const g = gone.get(target)!;
     // A bare name points at that name wherever it is: the fix names the new file only when one file went.
-    return { target, gone: g, ...(hits.length === 1 && g.to ? { newPath: g.to } : {}) };
+    return { target, gone: g, ...(hits.length === 1 && g?.to ? { newPath: g?.to } : {}) };
   }
   if (o.directory) {
     if (!head) return undefined;
@@ -351,7 +351,7 @@ function judge(o: Occurrence, gone: Map<string, Gone>, removed: GoneIndex, head:
     return undefined;
   }
   const g = gone.get(hit)!;
-  return { target: hit, gone: g, ...(g.to ? { newPath: g.to } : {}) };
+  return { target: hit, gone: g, ...(g?.to ? { newPath: g?.to } : {}) };
 }
 
 /** References on the head ref to paths the change deletes or renames. */
