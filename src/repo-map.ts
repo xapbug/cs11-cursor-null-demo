@@ -417,14 +417,14 @@ export function buildRepoMap(tree: RepoTree, limits: Partial<MapBounds> = {}): R
     }
     for (const name of names) {
       const item = listing.get(name)!;
-      if (item.isSymbolicLink()) {
+      if (item?.isSymbolicLink()) {
         // A link that leaves the repository points at content this scan never reads.
         const target = tree.lookup(path.join(abs, name)).state;
         if (target === 'outside') foreign = true;
         else if (target === 'unreadable') incomplete = true;
         continue;
       }
-      if (!item.isDirectory() || SKIPPED_DIRS.has(name)) continue;
+      if (!item?.isDirectory() || SKIPPED_DIRS.has(name)) continue;
       // A directory below the depth bound could hold a manifest nobody read.
       if (depth >= bounds.maxDepth) {
         incomplete = true;

@@ -245,7 +245,7 @@ function legacyEvidence(section: InstructionSection): string[] {
   const found = new Set<string>();
   for (const phrase of ALL_VAGUE_PHRASES) {
     const phraseRe = PHRASE_PATTERNS.get(phrase)!;
-    for (const text of candidates) if (phraseRe.test(text.toLowerCase())) found.add(text);
+    for (const text of candidates) if (phraseRe?.test(text.toLowerCase())) found.add(text);
   }
   return [...found].slice(0, 3).map((l) => `Line: "${l}"`);
 }

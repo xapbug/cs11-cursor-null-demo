@@ -688,7 +688,7 @@ function buildLayer(content: string): SentenceLayer {
     if (quoteFence && !inQuote) quoteFence = null;
     if (quoteFence) {
       const close = /^ {0,3}(`{3,}|~{3,})\s*$/.exec(text);
-      if (close && close[1]![0] === quoteFence.char && close[1]!.length >= quoteFence.len) quoteFence = null;
+      if (close && close?.[1]?.[0] === quoteFence.char && (close?.[1]?.length ?? 0) >= quoteFence.len) quoteFence = null;
       codeLine(line);
       continue;
     }

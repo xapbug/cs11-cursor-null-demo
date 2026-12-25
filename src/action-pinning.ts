@@ -339,7 +339,7 @@ export function detectActionPinning(context: RepoContext): PromptCiIssue[] {
 
   return [...byFile.keys()].sort().map((filePath) => {
     const refs = byFile.get(filePath)!;
-    const sites = [...refs.keys()].sort().map((ref) => refs.get(ref)!);
+    const sites = [...(refs?.keys() ?? [])].sort().map((ref) => refs?.get(ref)!);
     return buildIssue(context, filePath, sites);
   });
 }
